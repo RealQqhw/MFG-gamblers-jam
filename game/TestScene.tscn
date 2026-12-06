@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c44gnjged6np6"]
+
+[ext_resource type="Script" uid="uid://cg0e54umk35qm" path="res://crank.gd" id="1_cguwc"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wicfy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_go42g"]
+size = Vector2(22, 128)
+
+[node name="TestScene" type="Node2D" unique_id=1584565089]
+
+[node name="Crank" type="Node2D" parent="." unique_id=1177263526]
+position = Vector2(400, 400)
+script = ExtResource("1_cguwc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Crank" unique_id=894920248]
+position = Vector2(0, -64)
+scale = Vector2(0.1875, 1)
+texture = ExtResource("2_wicfy")
+
+[node name="Area2D" type="Area2D" parent="Crank" unique_id=230520088]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crank/Area2D" unique_id=98699168]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_go42g")
