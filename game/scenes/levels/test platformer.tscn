@@ -1,0 +1,27 @@
+[gd_scene format=4 uid="uid://dypou0vqd1n03"]
+
+[ext_resource type="PackedScene" uid="uid://dwecxp334aa0p" path="res://scenes/player/player.tscn" id="1_gl0m0"]
+[ext_resource type="Texture2D" uid="uid://bxris6gt3t5cp" path="res://assets/Floor.png" id="2_bkoxs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_briwd"]
+texture = ExtResource("2_bkoxs")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_y8xgx"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_briwd")
+
+[node name="TestPlatformer" type="Node2D" unique_id=858190940]
+
+[node name="Player" parent="." unique_id=2010700113 instance=ExtResource("1_gl0m0")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1588379100]
+tile_map_data = PackedByteArray("AAAAAAsAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAsAAAAAAAAAAAAPAAoAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_y8xgx")

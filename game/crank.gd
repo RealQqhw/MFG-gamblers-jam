@@ -12,7 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if dragged:
-		var wanted_angle = (get_viewport().get_mouse_position() - position).angle() + PI/2
+		var wanted_angle = (get_viewport().get_mouse_position() - position).angle() + PI
 		rotation_velocity += angle_difference(rotation, wanted_angle)*delta*20
 
 	rotation += rotation_velocity * delta
