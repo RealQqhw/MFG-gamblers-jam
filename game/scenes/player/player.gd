@@ -1,16 +1,50 @@
 extends CharacterBody2D
 
-const SPEED = 800.0
-const JUMP_VELOCITY = -200.0
-const GRAVITY = 800
+const SPEED = 8000.0
+const JUMP_VELOCITY = -2500.0
+const GRAVITY = 10000
+
+const tile_size = 360
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var detectors = $ExtensionDetectors
+
+var extension_template = preload("res://scenes/player/extension/extension.tscn")
 
 enum State {GROUNDED, JUMPING, FALLING}
 
 var current_state := State.FALLING
 
+var extension_positions = [Vector2(0, 0)]
+
+var use_extension: bool
+
 var time_jumping = 0.0
+
+func _unhandled_input(event: InputEvent) -> void:
+
+	if Input.is_action_pressed("shift"):
+		var extend_direction: Vector2i
+		if event.is_action_pressed("jump"):
+			extend_direction = Vector2i(0, -1)
+		elif event.is_action_pressed("left"):
+			extend_direction = Vector2i(-1, 0)
+		elif event.is_action_pressed("right"):
+			extend_direction = Vector2i(1, 0)
+		elif event.is_action_pressed("down"):
+			extend_direction = Vector2i(0, 1)
+		if extend_direction:
+			var extension = extension_template.instantiate()
+			extension.position = extension_positions[-1]+Vector2(extend_direction*tile_size)
+			if extension.position in extension_positions:
+				return
+			print(str(Vector2i(extend_direction*tile_size)))
+			if detectors.get_node(str(Vector2i(extend_direction*tile_size))).has_overlapping_bodies():
+				return
+
+			add_child(extension)
+			extension_positions.append(extension.position)
+			detectors.position = extension.position
 
 func _physics_process(delta: float) -> void:
 
@@ -25,7 +59,7 @@ func _physics_process(delta: float) -> void:
 				sprite.play("run")
 			else:
 				sprite.play("idle")
-			if Input.is_action_pressed("jump"):
+			if Input.is_action_pressed("jump") and not Input.is_action_pressed("shift"):
 				change_state(State.JUMPING)
 			if not is_on_floor():
 				change_state(State.FALLING)
@@ -44,9 +78,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func horizontal_movement(delta):
-	var direction := Input.get_axis("left", "right")
-	if direction:
-		velocity.x += direction * SPEED * delta
+	if not Input.is_action_pressed("shift"):
+		var direction := Input.get_axis("left", "right")
+		if direction:
+			velocity.x += direction * SPEED * delta
 	velocity.x *= pow(0.01, delta)
 
 func vertical_movement(delta):
