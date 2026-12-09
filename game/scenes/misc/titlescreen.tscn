@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://b8a61racqrt6x"]
+
+[ext_resource type="Script" uid="uid://b7xgistujovgb" path="res://scenes/misc/titlescreen.gd" id="1_q3j1y"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_8jsux"]
+
+[node name="Titlescreen" type="Node2D" unique_id=527209592]
+script = ExtResource("1_q3j1y")
+
+[node name="ParalaxBG2" type="Sprite2D" parent="." unique_id=2045749300]
+position = Vector2(561, 318)
+scale = Vector2(9.8479, 8.570433)
+texture = ExtResource("2_8jsux")
+
+[node name="ParalaxBG1" type="Sprite2D" parent="." unique_id=309543396]
+position = Vector2(574, 716)
+scale = Vector2(9.03125, 5.015625)
+texture = ExtResource("2_8jsux")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=813401165]
+position = Vector2(572, 122)
+scale = Vector2(5.8125, 1)
+texture = ExtResource("2_8jsux")
+
+[node name="Button" type="Button" parent="." unique_id=614246839]
+offset_left = 344.0
+offset_top = 284.0
+offset_right = 800.0
+offset_bottom = 338.0
+text = "PLAY"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=183710510]
+position = Vector2(576, 324)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1675531445]
+offset_left = -7408.0
+offset_top = -1881.0
+offset_bottom = 2528.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1756679396]
+offset_left = 1152.0
+offset_top = -1832.0
+offset_right = 10960.0
+offset_bottom = 2577.0
+color = Color(0, 0, 0, 1)

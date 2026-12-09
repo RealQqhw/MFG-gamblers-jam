@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://uc5ggqknxplg"]
+
+[ext_resource type="Script" uid="uid://cffwyxvrt7tgs" path="res://scenes/misc/cutscene.gd" id="1_5ebks"]
+
+[node name="Cutscene" type="Node2D" unique_id=1656013030]
+script = ExtResource("1_5ebks")
+
+[node name="Label" type="Label" parent="." unique_id=267835136]
+offset_right = 1153.0
+offset_bottom = 247.0
+theme_override_font_sizes/font_size = 48
+text = "There will be cutscene here later"
+
+[node name="Timer" type="Timer" parent="." unique_id=720665593]
+wait_time = 5.0
+one_shot = true
+autostart = true
