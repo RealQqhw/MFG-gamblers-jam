@@ -9,7 +9,7 @@ const tile_size = 360
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detectors = $ExtensionDetectors
 
-var extension_template = preload("res://scenes/player/extension/extension.tscn")
+var extension_template = preload("res://scenes/elements/player/extension/extension.tscn")
 
 enum State {GROUNDED, JUMPING, FALLING}
 
@@ -38,7 +38,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			extension.position = extension_positions[-1]+Vector2(extend_direction*tile_size)
 			if extension.position in extension_positions:
 				return
-			print(str(Vector2i(extend_direction*tile_size)))
 			if detectors.get_node(str(Vector2i(extend_direction*tile_size))).has_overlapping_bodies():
 				return
 
@@ -56,9 +55,10 @@ func _physics_process(delta: float) -> void:
 					sprite.flip_h = true
 				else:
 					sprite.flip_h = false
-				sprite.play("run")
+				#sprite.play("run")
 			else:
-				sprite.play("idle")
+				#sprite.play("idle")
+				pass
 			if Input.is_action_pressed("jump") and not Input.is_action_pressed("shift"):
 				change_state(State.JUMPING)
 			if not is_on_floor():
@@ -66,13 +66,15 @@ func _physics_process(delta: float) -> void:
 		State.FALLING:
 			horizontal_movement(delta)
 			vertical_movement(delta)
+			if is_on_ceiling():
+				velocity.y = 1
 			if is_on_floor():
 				change_state(State.GROUNDED)
 		State.JUMPING:
 			horizontal_movement(delta)
 			velocity.y = JUMP_VELOCITY
 			time_jumping += delta
-			if velocity.y >= 0 or time_jumping >= 0.2 or Input.is_action_just_released("jump"):
+			if velocity.y >= 0 or time_jumping >= 0.2 or Input.is_action_just_released("jump") or is_on_ceiling():
 				change_state(State.FALLING)
 
 	move_and_slide()
@@ -92,8 +94,10 @@ func change_state(state):
 	match state:
 		State.JUMPING:
 			time_jumping = 0.0
-			sprite.play("jump")
+			#sprite.play("jump")
 		State.FALLING:
-			sprite.play("fall")
+			#sprite.play("fall")
+			pass
 		State.GROUNDED:
-			sprite.play("idle")
+			#sprite.play("idle")
+			pass

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dwecxp334aa0p"]
 
-[ext_resource type="Script" uid="uid://bibue6b060v5y" path="res://scenes/player/player.gd" id="1_dovo2"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://bibue6b060v5y" path="res://scenes/elements/player/player.gd" id="1_wdh0b"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_nc10x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8afob"]
 size = Vector2(360, 360)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
-atlas = ExtResource("2_dovo2")
+atlas = ExtResource("2_nc10x")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8afob"]
@@ -25,8 +25,8 @@ animations = [{
 size = Vector2(360, 357)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=712731334]
-collision_layer = 0
-script = ExtResource("1_dovo2")
+collision_layer = 4
+script = ExtResource("1_wdh0b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=437496212]
 shape = SubResource("RectangleShape2D_8afob")
@@ -64,3 +64,11 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/(-360, 0)" unique_id=1158732065]
 shape = SubResource("RectangleShape2D_dovo2")
+
+[node name="NextLevelTrigger" type="Area2D" parent="ExtensionDetectors" unique_id=472611070]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/NextLevelTrigger" unique_id=2007088893]
+shape = SubResource("RectangleShape2D_dovo2")
+debug_color = Color(0.96204275, 0, 0.50965095, 0.41960785)

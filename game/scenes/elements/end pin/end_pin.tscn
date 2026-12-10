@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dwk245ayrmh4a"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_obis0"]
+[ext_resource type="Script" uid="uid://3uy8osemwqke" path="res://scenes/elements/end pin/end_pin.gd" id="1_wrwu7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
+size = Vector2(360, 125)
+
+[node name="EndPin" type="Node2D" unique_id=1932741822]
+script = ExtResource("1_wrwu7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1759829047]
+position = Vector2(0, -1994)
+scale = Vector2(2.8125, 33.968746)
+texture = ExtResource("1_obis0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1072355315]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=994612761]
+position = Vector2(0, 117.5)
+shape = SubResource("RectangleShape2D_y8xgx")
+debug_color = Color(0.94458896, 6.0644747e-06, 0.59864414, 0.41960785)

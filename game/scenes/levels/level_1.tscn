@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cdiladwnlah2v" path="res://assets/exit.png" id="1_nsrm0"]
 [ext_resource type="Texture2D" uid="uid://34suoftylwgj" path="res://assets/wall.png" id="2_x42e6"]
-[ext_resource type="PackedScene" uid="uid://dwecxp334aa0p" path="res://scenes/player/player.tscn" id="3_6761a"]
+[ext_resource type="PackedScene" uid="uid://dwecxp334aa0p" path="res://scenes/elements/player/player.tscn" id="3_6761a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_briwd"]
 texture = ExtResource("1_nsrm0")

@@ -28,12 +28,16 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://assets/": "teal",
-"res://scenes/": "red"
+"res://scenes/": "red",
+"res://scenes/elements/": "yellow",
+"res://scripts/": "green",
+"res://tilesets/": "purple"
 }
 
 [global_group]
 
 LevelTileMap=""
+Camera=""
 
 [input]
 
@@ -73,6 +77,7 @@ shift={
 2d_physics/layer_1="Level"
 2d_physics/layer_2="Obstacles"
 2d_physics/layer_3="Player"
+2d_physics/layer_4="Extension Tip"
 
 [physics]
 
