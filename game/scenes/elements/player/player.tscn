@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://3segcob051ig" path="res://assets/player/extension_start.png" id="19_23wnp"]
 [ext_resource type="AudioStream" uid="uid://iy3ri6y35ld5" path="res://assets/sounds/step.mp3" id="21_4tf6c"]
 [ext_resource type="AudioStream" uid="uid://8scb8wmdh5nl" path="res://assets/sounds/fall.mp3" id="22_5puar"]
+[ext_resource type="AudioStream" uid="uid://q3cq688h1swp" path="res://assets/sounds/metal jump.mp3" id="23_4p8kp"]
+[ext_resource type="AudioStream" uid="uid://dq88asr6edug1" path="res://assets/sounds/crank.mp3" id="24_2i6m4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
 atlas = ExtResource("2_nc10x")
@@ -195,3 +197,11 @@ stream = SubResource("AudioStreamRandomizer_mx3nr")
 [node name="FallSound" type="AudioStreamPlayer" parent="." unique_id=298297935]
 stream = ExtResource("22_5puar")
 volume_db = -6.842
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1112483047]
+stream = ExtResource("23_4p8kp")
+volume_db = -9.579
+
+[node name="CrankSound" type="AudioStreamPlayer" parent="." unique_id=353930657]
+stream = ExtResource("24_2i6m4")
+volume_db = -8.667

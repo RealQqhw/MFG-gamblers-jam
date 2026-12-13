@@ -92,6 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			detectors.position = extension.position
 			times_extended += 1
 			Level.get_camera().get_node("AnimatedSprite2D").play(str(times_extended))
+			$CrankSound.play()
 
 func _physics_process(delta: float) -> void:
 	tick += 1
@@ -113,6 +114,7 @@ func _physics_process(delta: float) -> void:
 				pass
 			if Input.is_action_pressed("jump") and not Input.is_action_pressed("shift"):
 				change_state(State.JUMPING)
+				$JumpSound.play()
 			if not is_on_floor():
 				change_state(State.FALLING)
 		State.FALLING:

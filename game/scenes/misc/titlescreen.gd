@@ -13,6 +13,7 @@ var old_pos_2
 func _ready() -> void:
 	old_pos_1 = paralax1.position
 	old_pos_2 = paralax2.position
+	print(load("res://assets/sounds/music/lock and key full.mp3"))
 	MusicManager.start_music(load("res://assets/sounds/music/lock and key full.mp3"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

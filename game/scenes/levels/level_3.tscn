@@ -13,5 +13,5 @@ tile_set = ExtResource("1_44gv1")
 [node name="Camera" parent="." unique_id=684632796 instance=ExtResource("2_44gv1")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146105654]
-position = Vector2(2301, 2200)
+position = Vector2(1997, 2251)
 texture = ExtResource("3_0ljxa")

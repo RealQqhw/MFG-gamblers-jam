@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://q3cq688h1swp"
+path="res://.godot/imported/metal jump.mp3-1ec220a675e83cf76d910c22aea36000.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/metal jump.mp3"
+dest_files=["res://.godot/imported/metal jump.mp3-1ec220a675e83cf76d910c22aea36000.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -2,12 +2,13 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://dc8c8m0gqah2a"
-valid=false
+uid="uid://svgycst01510"
+path="res://.godot/imported/lock and key full.mp3-8fafbb78e13684f5ea845df8315ea68e.mp3str"
 
 [deps]
 
 source_file="res://assets/sounds/music/lock and key full.mp3"
+dest_files=["res://.godot/imported/lock and key full.mp3-8fafbb78e13684f5ea845df8315ea68e.mp3str"]
 
 [params]
 

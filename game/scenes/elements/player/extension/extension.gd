@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func remove():
 	particles.emitting = true
-	disabled = true
+	set_deferred("disabled", true)
 	$Sprite2D.visible = false
 	await particles.finished
 	queue_free()

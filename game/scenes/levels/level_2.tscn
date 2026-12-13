@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://yl2fpt1y1ud4" path="res://misc/world_tile_set.tres" id="1_g2h2n"]
 [ext_resource type="PackedScene" uid="uid://rg3aqbyxvmo6" path="res://scenes/misc/camera.tscn" id="2_g2h2n"]
 [ext_resource type="Texture2D" uid="uid://c0t10toqcq00m" path="res://assets/tutorial/shift+wasd.png" id="3_ra442"]
+[ext_resource type="Texture2D" uid="uid://dbsj2mu7e3m2a" path="res://assets/tutorial/R.png" id="4_fiq81"]
 
 [node name="TestPlatformer" type="Node2D" unique_id=858190940]
 
@@ -15,3 +16,7 @@ tile_set = ExtResource("1_g2h2n")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=967460937]
 position = Vector2(-1746, 1500)
 texture = ExtResource("3_ra442")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1586451341]
+position = Vector2(-54, 555)
+texture = ExtResource("4_fiq81")

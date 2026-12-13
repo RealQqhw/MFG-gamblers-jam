@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFG game"
-run/main_scene="uid://dotkhr384uihb"
+run/main_scene="uid://b8a61racqrt6x"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

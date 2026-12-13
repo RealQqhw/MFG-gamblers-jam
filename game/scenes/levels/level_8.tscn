@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bvn2gao8fn07d"]
+
+[ext_resource type="Script" uid="uid://cffwyxvrt7tgs" path="res://scenes/misc/cutscene.gd" id="1_3lbls"]
+[ext_resource type="Texture2D" uid="uid://bljxnb1u7668i" path="res://assets/cutscene/last_1.png" id="2_ki8mi"]
+[ext_resource type="Texture2D" uid="uid://e2stcj27fyoo" path="res://assets/cutscene/last_2.png" id="3_u61dc"]
+[ext_resource type="Texture2D" uid="uid://b4v61xsjb0jea" path="res://assets/tutorial/win.png" id="4_7snfr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eorth"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_ki8mi")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_u61dc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Cutscene" type="Node2D" unique_id=1656013030]
+script = ExtResource("1_3lbls")
+
+[node name="Label" type="Label" parent="." unique_id=267835136]
+offset_right = 1153.0
+offset_bottom = 247.0
+theme_override_font_sizes/font_size = 48
+text = "There will be cutscene here later"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1506204057]
+offset_left = -2373.0
+offset_top = -2005.0
+offset_right = 2248.0
+offset_bottom = 1788.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=10309438]
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_eorth")
+frame_progress = 0.48851323
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=603831599]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1200966234]
+position = Vector2(-11, -182)
+scale = Vector2(0.25454533, 0.25454542)
+texture = ExtResource("4_7snfr")

@@ -14,7 +14,7 @@ func start_music(music):
 		tween.kill()
 
 	stream = music
-	volume_db = -40.0
+	volume_db = 0
 	play()
 
 	tween = get_tree().create_tween()
