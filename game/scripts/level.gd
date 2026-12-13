@@ -1,8 +1,12 @@
 extends Node
 
-var level_index = 0
+var level_index = 1
+var is_transitioning = false
 
-func fade(from: Color, to: Color, time = 1):
+signal restart
+signal reset_extensions
+
+func fade(from: Color, to: Color, time := 1.0):
 	var rect = ColorRect.new()
 	var fade_layer = CanvasLayer.new()
 	fade_layer.layer = 99
@@ -18,19 +22,37 @@ func fade(from: Color, to: Color, time = 1):
 
 func change_level(level = null):
 
-	await fade(Color(0,0,0,0), Color(0,0,0,1), 2)
+	if not is_transitioning:
+		is_transitioning = true
 
-	if level:
-		get_tree().change_scene_to_file(level)
-	elif level == "same":
-		get_tree().change_scene_to_file("res://scenes/levels/level_"+str(level_index)+".tscn")
-	else:
-		level_index += 1
-		get_tree().change_scene_to_file("res://scenes/levels/level_"+str(level_index)+".tscn")
+		await fade(Color(0,0,0,0), Color(0,0,0,1), 2)
 
-	await fade(Color(0,0,0,1), Color(0,0,0,0), 2)
+		if level:
+			get_tree().change_scene_to_file(level)
+		else:
+			level_index += 1
+			get_tree().change_scene_to_file("res://scenes/levels/level_"+str(level_index)+".tscn")
 
-	return
+		await fade(Color(0,0,0,1), Color(0,0,0,0), 2)
+
+		is_transitioning = false
+
+		return
+
+func restart_level():
+	if not is_transitioning:
+		is_transitioning = true
+
+		await fade(Color(0,0,0,0), Color(0,0,0,1), 0.3)
+
+		restart.emit()
+
+		await fade(Color(0,0,0,1), Color(0,0,0,0), 0.3)
+
+		is_transitioning = false
 
 func get_camera():
 	return get_tree().get_first_node_in_group("Camera")
+
+func get_tilemap():
+	return get_tree().get_first_node_in_group("LevelTileMap")

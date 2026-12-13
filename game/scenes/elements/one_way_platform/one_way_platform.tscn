@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dnl1upbfutnar"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_35w4o"]
+
+[sub_resource type="GDScript" id="GDScript_21j4i"]
+script/source = "extends StaticBody2D
+
+@onready var trigger = $TriggerArea
+@onready var collison = $CollisionShape2D
+
+func _physics_process(_delta: float) -> void:
+	if trigger.has_overlapping_bodies():
+		collison.disabled = true
+	else:
+		collison.disabled = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx3nr"]
+size = Vector2(360, 161)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
+size = Vector2(576, 312)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1293265207]
+collision_mask = 0
+script = SubResource("GDScript_21j4i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1617907505]
+position = Vector2(0, -99.5)
+shape = SubResource("RectangleShape2D_mx3nr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=423184967]
+position = Vector2(0, -90.000015)
+scale = Vector2(2.8125002, 1.4062501)
+texture = ExtResource("2_35w4o")
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=1060042752]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1255675748]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_y8xgx")

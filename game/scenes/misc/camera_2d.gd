@@ -10,6 +10,11 @@ var noise_pos = 0
 
 func _ready() -> void:
 	noise.frequency = 8.0
+	Level.restart.connect(restart)
+	$AnimatedSprite2D.play("0")
+
+func restart():
+	$AnimatedSprite2D.play("0")
 
 func _process(delta) -> void:
 	if shake >= 0:

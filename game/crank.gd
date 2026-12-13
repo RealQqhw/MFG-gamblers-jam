@@ -17,7 +17,6 @@ func _physics_process(delta: float) -> void:
 
 	rotation += rotation_velocity * delta
 	rotation_velocity *= pow(0.01, delta)
-	rotation = wrapf(rotation, -PI,  PI)
 	print(rotation)
 
 func on_input_event(viewport: Node, event: InputEvent, shape_idx: int):

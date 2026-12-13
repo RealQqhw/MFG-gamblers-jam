@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dr7wd4ay1kv7u"]
+
+[ext_resource type="Script" uid="uid://bj0xa4p7kaicn" path="res://scenes/elements/crystal/crystal.gd" id="1_t0yrs"]
+[ext_resource type="Texture2D" uid="uid://d3s4owumhyexa" path="res://assets/gear_1.png" id="2_exly2"]
+[ext_resource type="Texture2D" uid="uid://8ldgprnm6106" path="res://assets/crystal_2.png" id="3_0dws3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
+size = Vector2(254.55846, 254.55846)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mx3nr"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("2_exly2")
+}, {
+"duration": 5.0,
+"texture": ExtResource("3_0dws3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Crystal" type="Area2D" unique_id=950056702]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_t0yrs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478967335]
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_y8xgx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2138905564]
+sprite_frames = SubResource("SpriteFrames_mx3nr")
+autoplay = "default"
+frame_progress = 0.72149193

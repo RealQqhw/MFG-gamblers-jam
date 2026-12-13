@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://uc5ggqknxplg"]
 
 [ext_resource type="Script" uid="uid://cffwyxvrt7tgs" path="res://scenes/misc/cutscene.gd" id="1_5ebks"]
+[ext_resource type="Texture2D" uid="uid://csef87tnipyrr" path="res://assets/cutscene/first_1.png" id="2_eixkr"]
+[ext_resource type="Texture2D" uid="uid://cp56jhog7nrii" path="res://assets/cutscene/first_2.png" id="3_bq0n7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y8xgx"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_eixkr")
+}, {
+"duration": 2.0,
+"texture": ExtResource("3_bq0n7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Cutscene" type="Node2D" unique_id=1656013030]
 script = ExtResource("1_5ebks")
@@ -15,3 +31,17 @@ text = "There will be cutscene here later"
 wait_time = 5.0
 one_shot = true
 autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1506204057]
+offset_left = -2373.0
+offset_top = -2005.0
+offset_right = 2248.0
+offset_bottom = 1788.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=10309438]
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_y8xgx")
+frame_progress = 0.06583226
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=603831599]
