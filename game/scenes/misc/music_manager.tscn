@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dt7oto0wx0ymr"]
+
+[ext_resource type="Script" uid="uid://codnoyhy56dj7" path="res://scenes/misc/music_manager.gd" id="1_blr3f"]
+
+[node name="MusicManager" type="AudioStreamPlayer2D" unique_id=1716663028]
+script = ExtResource("1_blr3f")

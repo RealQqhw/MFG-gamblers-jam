@@ -8,7 +8,6 @@ const tile_size = 360
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detectors = $ExtensionDetectors
-@onready var audio = $AudioStreamPlayer
 
 var extension_template = preload("res://scenes/elements/player/extension/extension.tscn")
 var tick = 0
@@ -36,8 +35,7 @@ func _ready() -> void:
 func reset_extensions():
 	for extension in extensions:
 		if extension not in [$Extension]:
-			extension.queue_free()
-			extension.get_node("CPUParticles2D").emitting = true
+			extension.remove()
 	extension_positions = [Vector2(0, 0), Vector2(0, -360)]
 	extensions = [$Extension]
 	detectors.position = Vector2(0, -360)
@@ -94,8 +92,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			detectors.position = extension.position
 			times_extended += 1
 			Level.get_camera().get_node("AnimatedSprite2D").play(str(times_extended))
-
-			extension.get_node("CPUParticles2D").emitting = true
 
 func _physics_process(delta: float) -> void:
 	tick += 1

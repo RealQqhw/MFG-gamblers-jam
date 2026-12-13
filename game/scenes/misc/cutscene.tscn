@@ -28,7 +28,7 @@ theme_override_font_sizes/font_size = 48
 text = "There will be cutscene here later"
 
 [node name="Timer" type="Timer" parent="." unique_id=720665593]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 autostart = true
 

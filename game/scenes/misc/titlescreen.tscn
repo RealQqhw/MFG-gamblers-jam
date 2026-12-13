@@ -13,6 +13,32 @@ size = Vector2(269, 106)
 [node name="Titlescreen" type="Node2D" unique_id=527209592]
 script = ExtResource("1_q3j1y")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1675531445]
+offset_left = -7408.0
+offset_top = -1881.0
+offset_bottom = 2528.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=799612843]
+offset_left = 1152.0
+offset_top = -1706.0
+offset_right = 8560.0
+offset_bottom = 2703.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1875109500]
+offset_left = -2654.0
+offset_top = 648.0
+offset_right = 4754.0
+offset_bottom = 5057.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=87510474]
+offset_left = -3470.0
+offset_top = -4409.0
+offset_right = 3938.0
+color = Color(0, 0, 0, 1)
+
 [node name="ParalaxBG2" type="Sprite2D" parent="." unique_id=2045749300]
 position = Vector2(561, 318)
 scale = Vector2(2, 2)
@@ -30,19 +56,6 @@ texture = ExtResource("4_xct70")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=183710510]
 position = Vector2(576, 324)
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1675531445]
-offset_left = -7408.0
-offset_top = -1881.0
-offset_bottom = 2528.0
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=1756679396]
-offset_left = 1152.0
-offset_top = -1832.0
-offset_right = 10960.0
-offset_bottom = 2577.0
-color = Color(0, 0, 0, 1)
 
 [node name="Crank" type="Node2D" parent="." unique_id=1260735309]
 position = Vector2(576, 500)
