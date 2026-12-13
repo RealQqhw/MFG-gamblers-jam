@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnl1upbfutnar"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_35w4o"]
+[ext_resource type="Texture2D" uid="uid://bny2bnhlptx3e" path="res://assets/oneway.png" id="1_21j4i"]
 
 [sub_resource type="GDScript" id="GDScript_21j4i"]
 script/source = "extends StaticBody2D
@@ -30,9 +30,8 @@ position = Vector2(0, -99.5)
 shape = SubResource("RectangleShape2D_mx3nr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=423184967]
-position = Vector2(0, -90.000015)
-scale = Vector2(2.8125002, 1.4062501)
-texture = ExtResource("2_35w4o")
+position = Vector2(0, -99)
+texture = ExtResource("1_21j4i")
 
 [node name="TriggerArea" type="Area2D" parent="." unique_id=1060042752]
 collision_layer = 0

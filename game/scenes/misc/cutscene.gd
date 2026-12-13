@@ -6,6 +6,8 @@ extends Node2D
 func _ready() -> void:
 	timer.timeout.connect(next)
 	$AnimatedSprite2D.play("default")
+	MusicManager.start_music(load("res://assets/sounds/music/intro cutscene audip.mp3"))
 
 func next():
 	Level.change_level()
+	MusicManager.cut_music()

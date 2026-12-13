@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ddksrfi0ouh81"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_db1gl"]
+[ext_resource type="Script" uid="uid://d33k4mc6wvwxq" path="res://scenes/elements/player/extension/extension.gd" id="1_se222"]
 [ext_resource type="Texture2D" uid="uid://dmim2m10jtno6" path="res://assets/player/extension.png" id="1_ul04u"]
+[ext_resource type="Texture2D" uid="uid://crr0o248ffdnn" path="res://assets/particle.png" id="3_se222"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
 size = Vector2(130, 133)
@@ -9,19 +10,23 @@ size = Vector2(130, 133)
 [node name="Extension" type="CollisionShape2D" unique_id=977548344]
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_y8xgx")
+script = ExtResource("1_se222")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1511438641]
 texture = ExtResource("1_ul04u")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=638613488]
 emitting = false
-texture = ExtResource("1_db1gl")
+amount = 16
+texture = ExtResource("3_se222")
 lifetime = 0.25
 one_shot = true
 explosiveness = 1.0
 emission_shape = 1
-emission_sphere_radius = 62.74
+emission_sphere_radius = 73.51
 direction = Vector2(0, -1)
 spread = 116.29
 initial_velocity_min = 94.06
 initial_velocity_max = 465.35
+angle_min = -720.0
+angle_max = 720.0

@@ -13,6 +13,7 @@ var old_pos_2
 func _ready() -> void:
 	old_pos_1 = paralax1.position
 	old_pos_2 = paralax2.position
+	MusicManager.start_music(load("res://assets/sounds/music/lock and key full.mp3"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _input(event: InputEvent) -> void:
@@ -24,3 +25,4 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if abs(crank.rotation) > 3*PI:
 		Level.change_level("res://scenes/misc/cutscene.tscn")
+		MusicManager.cut_music()

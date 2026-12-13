@@ -1,6 +1,6 @@
 extends Node
 
-var level_index = 1
+var level_index = 0
 var is_transitioning = false
 
 signal restart
@@ -31,6 +31,10 @@ func change_level(level = null):
 			get_tree().change_scene_to_file(level)
 		else:
 			level_index += 1
+			if level_index == 1:
+				MusicManager.start_music(load("res://assets/sounds/music/lock and key full.mp3"))
+			print(level_index)
+
 			get_tree().change_scene_to_file("res://scenes/levels/level_"+str(level_index)+".tscn")
 
 		await fade(Color(0,0,0,1), Color(0,0,0,0), 2)
