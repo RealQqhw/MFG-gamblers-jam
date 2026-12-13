@@ -21,22 +21,35 @@ size = Vector2(360, 161)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
 size = Vector2(576, 312)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21j4i"]
+size = Vector2(360, 205)
+
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1293265207]
 collision_mask = 0
 script = SubResource("GDScript_21j4i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1617907505]
-position = Vector2(0, -99.5)
+position = Vector2(0, -79.5)
 shape = SubResource("RectangleShape2D_mx3nr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=423184967]
-position = Vector2(0, -99)
+position = Vector2(0, -79)
 texture = ExtResource("1_21j4i")
 
 [node name="TriggerArea" type="Area2D" parent="." unique_id=1060042752]
+position = Vector2(0, 20)
 collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1255675748]
 position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_y8xgx")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=846214273]
+position = Vector2(0, 20)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1731169880]
+position = Vector2(0, -77.5)
+shape = SubResource("RectangleShape2D_21j4i")

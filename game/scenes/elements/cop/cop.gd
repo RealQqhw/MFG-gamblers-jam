@@ -9,9 +9,11 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if raycast.get_collider() is CharacterBody2D:
-		Level.restart_level()
 		sprite.play("alert")
-		$AudioStreamPlayer.play()
+		await get_tree().create_timer(0.1).timeout
+		if visible:
+			Level.restart_level()
+			$AudioStreamPlayer.play()
 
 func die(_area):
 	raycast.enabled = false

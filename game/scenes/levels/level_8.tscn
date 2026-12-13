@@ -38,11 +38,11 @@ color = Color(0, 0, 0, 1)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=10309438]
 scale = Vector2(1.8, 1.8)
 sprite_frames = SubResource("SpriteFrames_eorth")
-frame_progress = 0.48851323
+frame_progress = 0.057534426
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=603831599]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1200966234]
-position = Vector2(-11, -182)
-scale = Vector2(0.25454533, 0.25454542)
+position = Vector2(0, -216)
+scale = Vector2(1.4528538, 1.4528542)
 texture = ExtResource("4_7snfr")

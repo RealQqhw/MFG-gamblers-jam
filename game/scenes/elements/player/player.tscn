@@ -158,6 +158,7 @@ position = Vector2(0, -360)
 [node name="(0, 360)" type="Area2D" parent="ExtensionDetectors" unique_id=1670516676]
 position = Vector2(0, 360)
 collision_layer = 0
+collision_mask = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/(0, 360)" unique_id=1538194798]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -165,6 +166,7 @@ shape = SubResource("RectangleShape2D_dovo2")
 [node name="(0, -360)" type="Area2D" parent="ExtensionDetectors" unique_id=804150843]
 position = Vector2(0, -360)
 collision_layer = 0
+collision_mask = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/(0, -360)" unique_id=1987198673]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -172,6 +174,7 @@ shape = SubResource("RectangleShape2D_dovo2")
 [node name="(360, 0)" type="Area2D" parent="ExtensionDetectors" unique_id=1996671180]
 position = Vector2(360, 0)
 collision_layer = 0
+collision_mask = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/(360, 0)" unique_id=946810317]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -179,6 +182,7 @@ shape = SubResource("RectangleShape2D_dovo2")
 [node name="(-360, 0)" type="Area2D" parent="ExtensionDetectors" unique_id=1014277891]
 position = Vector2(-360, 0)
 collision_layer = 0
+collision_mask = 33
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtensionDetectors/(-360, 0)" unique_id=1158732065]
 shape = SubResource("RectangleShape2D_dovo2")
@@ -193,14 +197,14 @@ debug_color = Color(0.96204275, 0, 0.50965095, 0.41960785)
 
 [node name="Footstep" type="AudioStreamPlayer" parent="." unique_id=1864607720]
 stream = SubResource("AudioStreamRandomizer_mx3nr")
+volume_db = 2.43
 
 [node name="FallSound" type="AudioStreamPlayer" parent="." unique_id=298297935]
 stream = ExtResource("22_5puar")
-volume_db = -6.842
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1112483047]
 stream = ExtResource("23_4p8kp")
-volume_db = -9.579
+volume_db = -15.965
 
 [node name="CrankSound" type="AudioStreamPlayer" parent="." unique_id=353930657]
 stream = ExtResource("24_2i6m4")
